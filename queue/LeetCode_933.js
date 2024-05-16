@@ -34,7 +34,9 @@ RecentCounter.prototype.ping = function (t) {
 };
 
 const recentCounter = new RecentCounter();
-console.log(recentCounter.ping(1)); // requests = [1]，范围是 [-2999,1]，返回 1
-console.log(recentCounter.ping(100)); // requests = [1, 100]，范围是 [-2900,100]，返回 2
-console.log(recentCounter.ping(3001)); // requests = [1, 100, 3001]，范围是 [1,3001]，返回 3
-console.log(recentCounter.ping(3002)); // requests = [1, 100, 3001, 3002]，范围是 [2,3002]，返回 3
+console.log(recentCounter.ping(1)); // 1     requests = [1]，范围是 [-2999,1]，返回 1
+console.log(recentCounter.ping(100)); // 2   requests = [1, 100]，范围是 [-2900,100]，返回 2
+console.log(recentCounter.ping(3001)); // 3  requests = [1, 100, 3001]，范围是 [1,3001]，返回 3
+console.log(recentCounter.ping(3002)); // 3  requests = [1, 100, 3001, 3002]，范围是 [2,3002]，返回 3
+
+// 时间 空间复杂度都是 O(n)
