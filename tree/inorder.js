@@ -1,25 +1,32 @@
-const bt = require('./bt');
+const bt = require("./bt");
 
+// 递归
 const inorder = (root) => {
-    if (!root) { return; }
-    inorder(root.left);
-    console.log(root.val);
-    inorder(root.right);
+  if (!root) {
+    return;
+  }
+  inorder(root.left);
+  console.log(root.val);
+  inorder(root.right);
 };
 
-// const inorder = (root) => {
-//     if (!root) { return; }
-//     const stack = [];
-//     let p = root;
-//     while (stack.length || p) {
-//         while (p) {
-//             stack.push(p);
-//             p = p.left;
-//         }
-//         const n = stack.pop();
-//         console.log(n.val);
-//         p = n.right;
-//     }
-// };
+// 非递归
+const inorder1 = (root) => {
+  if (!root) {
+    return;
+  }
+  const stack = [];
+  let p = root;
+  while (stack.length || p) {
+    while (p) {
+      stack.push(p);
+      p = p.left;
+    }
+    const n = stack.pop();
+    console.log(n.val);
+    p = n.right;
+  }
+};
 
+// 中序遍历
 inorder(bt);
